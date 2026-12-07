@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Tasks — To-Do List (FSD404 Practice)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen">
+  <main class="max-w-xl mx-auto px-4 py-10">
+    <h1 class="text-3xl font-bold text-center">My Tasks</h1>
+    <p class="text-center text-slate-500 text-sm mt-1">
+      Week 2 Mini Project — DOM manipulation, events &amp; localStorage
+    </p>
+
+    <!-- Add-task form (Week 2, Lesson 42: event handling) -->
+    <form id="taskForm" class="mt-8 flex gap-2">
+      <input
+        id="taskInput"
+        type="text"
+        placeholder="Add a new task..."
+        autocomplete="off"
+        class="flex-1 border border-slate-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+      />
+      <button type="submit" class="bg-indigo-600 text-white px-5 py-2 rounded-lg font-medium hover:bg-indigo-700">
+        Add
+      </button>
+    </form>
+
+    <!-- Filter buttons -->
+    <div class="mt-4 flex gap-2 text-sm">
+      <button data-filter="all" class="filter-btn bg-indigo-600 text-white px-3 py-1 rounded-full">All</button>
+      <button data-filter="active" class="filter-btn bg-white border px-3 py-1 rounded-full">Active</button>
+      <button data-filter="done" class="filter-btn bg-white border px-3 py-1 rounded-full">Completed</button>
+    </div>
+
+    <!-- Task list, rendered by app.js (Week 2, Lessons 41–42: DOM manipulation) -->
+    <ul id="taskList" class="mt-4 flex flex-col gap-2"></ul>
+
+    <div class="mt-4 flex items-center justify-between text-sm text-slate-500">
+      <p><span id="remainingCount">0</span> task(s) left</p>
+      <button id="clearDoneBtn" class="hover:text-red-600 underline">Clear completed</button>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
