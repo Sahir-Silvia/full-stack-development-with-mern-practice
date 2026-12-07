@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillUp — Learn Web Development (FSD404 Practice)</title>
+  <!-- Tailwind CSS via CDN (Week 1, Lesson 24: Tailwind Setup) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+
+  <!-- Navbar: responsive, mobile menu button (Week 1, Lesson 27: Responsive Design) -->
+  <header class="bg-white shadow sticky top-0 z-10">
+    <nav class="max-w-6xl mx-auto flex items-center justify-between px-4 py-3">
+      <a href="#" class="text-xl font-bold text-indigo-600">SkillUp</a>
+      <!-- Desktop links -->
+      <ul class="hidden md:flex items-center gap-6 text-sm font-medium">
+        <li><a href="#features" class="hover:text-indigo-600">Courses</a></li>
+        <li><a href="#features" class="hover:text-indigo-600">Features</a></li>
+        <li><a href="#about" class="hover:text-indigo-600">About</a></li>
+        <li><a href="#" class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700">Enroll Now</a></li>
+      </ul>
+      <!-- Mobile menu button -->
+      <button id="menuBtn" class="md:hidden p-2 rounded-lg border border-slate-300" aria-label="Open menu">
+        <span class="block w-6 h-0.5 bg-slate-800 mb-1"></span>
+        <span class="block w-6 h-0.5 bg-slate-800 mb-1"></span>
+        <span class="block w-6 h-0.5 bg-slate-800"></span>
+      </button>
+    </nav>
+    <!-- Mobile menu (hidden on desktop, toggled by JS) -->
+    <div id="mobileMenu" class="hidden md:hidden px-4 pb-4">
+      <ul class="flex flex-col gap-3 text-sm font-medium">
+        <li><a href="#features" class="block py-1 hover:text-indigo-600">Courses</a></li>
+        <li><a href="#features" class="block py-1 hover:text-indigo-600">Features</a></li>
+        <li><a href="#about" class="block py-1 hover:text-indigo-600">About</a></li>
+        <li><a href="#" class="block py-1 text-indigo-600 font-bold">Enroll Now</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero section -->
+  <main>
+    <section class="max-w-6xl mx-auto px-4 py-16 md:py-24 grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <h1 class="text-4xl md:text-5xl font-extrabold leading-tight">
+          Learn <span class="text-indigo-600">Web Development</span> from scratch
+        </h1>
+        <p class="mt-4 text-lg text-slate-600">
+          HTML, CSS, Tailwind, JavaScript and the MERN stack — step by step,
+          with hands-on projects in every week.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="#features" class="bg-indigo-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-indigo-700">Start Learning</a>
+          <a href="#about" class="border border-slate-300 bg-white px-6 py-3 rounded-lg font-medium hover:border-indigo-600">How it works</a>
+        </div>
+      </div>
+      <div class="bg-indigo-100 rounded-2xl p-8 text-center">
+        <p class="text-6xl mb-4">&#128187;</p>
+        <p class="font-semibold text-indigo-900">Your first project ships in Week 1</p>
+        <p class="text-sm text-indigo-800 mt-2">Responsive landing page &middot; To-do app &middot; TypeScript basics</p>
+      </div>
+    </section>
+
+    <!-- Features / cards section (Week 1, Lesson 28: Components & Reusability) -->
+    <section id="features" class="bg-white py-16">
+      <div class="max-w-6xl mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center">What you will build</h2>
+        <p class="text-center text-slate-600 mt-2">Three hands-on projects from Weeks 1–2 of the course.</p>
+        <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <article class="border rounded-xl p-6 shadow-sm hover:shadow-md transition">
+            <h3 class="text-lg font-semibold">Responsive Landing Page</h3>
+            <p class="text-sm text-slate-600 mt-2">Tailwind utility classes, Flexbox and Grid, breakpoints (sm, md, lg) and reusable components.</p>
+          </article>
+          <article class="border rounded-xl p-6 shadow-sm hover:shadow-md transition">
+            <h3 class="text-lg font-semibold">To-Do List App</h3>
+            <p class="text-sm text-slate-600 mt-2">DOM manipulation, event handling, add / complete / delete tasks, saved in localStorage.</p>
+          </article>
+          <article class="border rounded-xl p-6 shadow-sm hover:shadow-md transition">
+            <h3 class="text-lg font-semibold">TypeScript Basics</h3>
+            <p class="text-sm text-slate-600 mt-2">Interfaces, typed functions, arrays and objects, union types and generics.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About section -->
+    <section id="about" class="max-w-6xl mx-auto px-4 py-16">
+      <h2 class="text-3xl font-bold">About this practice page</h2>
+      <p class="mt-3 text-slate-600 max-w-2xl">
+        This page was built as the Week 1 mini project of the DigiSkills FSD404
+        course (Full Stack Development with MERN). It uses Tailwind CSS through
+        the CDN, a mobile-first layout, and a small JavaScript toggle for the
+        mobile menu.
+      </p>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-300">
+    <div class="max-w-6xl mx-auto px-4 py-8 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="font-semibold text-white">SkillUp — FSD404 Practice</p>
+      <ul class="flex gap-6 text-sm">
+        <li><a href="#features" class="hover:text-white">Courses</a></li>
+        <li><a href="#about" class="hover:text-white">About</a></li>
+        <li><a href="#" class="hover:text-white">Contact</a></li>
+      </ul>
+      <p class="text-xs text-slate-400">&copy; 2026 DigiSkills Batch-05 practice project.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle (Week 2: DOM manipulation + event handling)
+    document.getElementById('menuBtn').addEventListener('click', function () {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+  </script>
+</body>
+</html>
