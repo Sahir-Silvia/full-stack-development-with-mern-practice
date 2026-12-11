@@ -18,6 +18,6 @@ with MERN (Weeks 1–2):
 |---|---|---|---|
 | Week 01 | Lessons 1–29 | Intro, Git & GitHub, HTML, CSS, Tailwind | Completed |
 | Week 02 | Lessons 30–54 | JavaScript, TypeScript | Completed |
-| Week 03 | Lessons 55 onward | Quiz week — lessons as per LMS | Not started |
+| Week 03 | Lessons 55–61 (Batch 1 of 4) | React setup, structure, Tailwind, JSX basics | Batch 1 done |
 
-Local practice only — no push to GitHub from this machine; push later only from Sir's laptop, after his go-ahead. (Resolved: kept both ideas — local now, laptop push later.)
+Practice is pushed to GitHub via the website (browser) on Sir's order — one course = one repo, one week = one folder. Weeks 1–2 uploaded 7 Dec 2026; Week 3 Batch 1 pending next upload.
