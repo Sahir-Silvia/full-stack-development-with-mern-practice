@@ -1,6 +1,10 @@
 import Header from './components/Header.jsx'
 import JsxDemo from './components/JsxDemo.jsx'
 import TopicCard from './components/TopicCard.jsx'
+import JsxAdvanced from './components/JsxAdvanced.jsx'
+import Counter from './components/Counter.jsx'
+import StudentProfile from './components/StudentProfile.jsx'
+import LiftedState from './components/LiftedState.jsx'
 
 // FSD404 Week 3 — Batch 1 (Lessons 55-61):
 // React overview, React vs Vanilla JS, project setup, project structure,
@@ -44,16 +48,63 @@ const batchTopics = [
   },
 ]
 
+// Batch 2 (Lessons 62-68): JSX part 2, Components, Props (2 parts),
+// State basics, State with objects.
+const batch2Topics = [
+  { number: 62, title: 'JSX Syntax Part 2', detail: 'Fragments, inline style objects, className, self-closing tags, JSX comments.' },
+  { number: 63, title: 'Components Basics', detail: 'Split UI into small reusable function components; App composes them.' },
+  { number: 64, title: 'Props Part 1', detail: 'Pass data parent -> child through props; props are read-only in the child.' },
+  { number: 65, title: 'Props Part 2', detail: 'Default prop values and different prop types (string, number) — see Counter label/step.' },
+  { number: 66, title: 'State Basics', detail: 'useState gives a component memory; updating state re-renders the UI.' },
+  { number: 67, title: 'State with Objects', detail: 'One state object, updated immutably with spread: { ...prev, field: newValue }.' },
+  { number: 68, title: 'State Lifting', detail: 'Shared state moves up to the common parent; children receive value + handlers as props.' },
+]
+
 function App() {
   return (
     <div className="min-h-screen bg-slate-100">
       <Header
         title="Full Stack Development with MERN — React Intro"
-        subtitle="DigiSkills Batch-05 · FSD404 · Week 3 · Batch 1 (Lessons 55–61)"
+        subtitle="DigiSkills Batch-05 · FSD404 · Week 3 · Batches 1–2 (Lessons 55–68)"
       />
 
       <main className="mx-auto max-w-4xl space-y-6 px-4 py-8">
         <JsxDemo courseName="Full Stack Development with MERN" week={3} />
+
+
+        <JsxAdvanced />
+
+        <section>
+          <h2 className="mb-4 text-xl font-semibold text-slate-900">
+            Batch 2 interactive practice (Lessons 62–68)
+          </h2>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Counter label="Lesson counter (step 1)" step={1} />
+            <Counter label="Practice counter (step 5, same component, different props)" step={5} />
+          </div>
+          <div className="mt-4">
+            <LiftedState />
+          </div>
+          <div className="mt-4">
+            <StudentProfile courseName="Full Stack Development with MERN" batch="DSTP3.0-Batch-05" />
+          </div>
+        </section>
+
+        <section>
+          <h2 className="mb-4 text-xl font-semibold text-slate-900">
+            Batch 2 topics
+          </h2>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {batch2Topics.map((topic) => (
+              <TopicCard
+                key={topic.number}
+                number={topic.number}
+                title={topic.title}
+                detail={topic.detail}
+              />
+            ))}
+          </div>
+        </section>
 
         <section>
           <h2 className="mb-4 text-xl font-semibold text-slate-900">
@@ -73,7 +124,7 @@ function App() {
       </main>
 
       <footer className="border-t border-slate-200 px-6 py-4 text-center text-sm text-slate-500">
-        React 19 + Vite + Tailwind CSS — built as FSD404 Week 3 Batch 1 practice.
+        React 19 + Vite + Tailwind CSS — built as FSD404 Week 3 Batches 1–2 practice.
       </footer>
     </div>
   )
