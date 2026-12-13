@@ -1,9 +1,9 @@
-# Week 03 – React (Batches 1–2)
+# Week 03 – React (Batches 1–3)
 
 - **Course:** Full Stack Development with MERN
 - **DigiSkills Module:** Week 3
-- **Lesson Range:** 55–68 (Batches 1–2 of 4)
-- **Status:** Batch 1 done (11 Dec 2026), Batch 2 done (12 Dec 2026) — Week 3 at 14/27
+- **Lesson Range:** 55–75 (Batches 1–3 of 4)
+- **Status:** Batch 1 done (11 Dec 2026), Batch 2 done (12 Dec 2026), Batch 3 done (13 Dec 2026) — Week 3 at 21/27
 
 ## Topics Covered
 
@@ -20,6 +20,13 @@
 - State Basics (Lesson 66)
 - State with Objects (Lesson 67)
 - State Lifting (Lesson 68)
+- Events in React (Lesson 69)
+- Forms Part 1 (Lesson 70)
+- Forms Part 2 (Lesson 71)
+- Handling UI States in React (Lesson 72)
+- useEffect Basics (Lesson 73)
+- useEffect Use Cases (Lesson 74)
+- API Integration in React (Lesson 75)
 
 ## Practice Work
 
@@ -33,6 +40,11 @@
   - `src/components/Counter.jsx` — Batch 2: props (label/step, defaults) + useState counter (Lessons 63–66)
   - `src/components/StudentProfile.jsx` — Batch 2: props + object state with spread updates (Lesson 67)
   - `src/components/LiftedState.jsx` — Batch 2: state lifted to parent, display/buttons as children (Lesson 68)
+  - `src/components/EventsDemo.jsx` — Batch 3: onClick/onChange/onKeyDown handlers (Lesson 69)
+  - `src/components/SignupForm.jsx` — Batch 3: controlled form, validation, inline errors (Lessons 70–71)
+  - `src/components/UiStatesDemo.jsx` — Batch 3: loading/empty/error/success UI states (Lesson 72)
+  - `src/components/EffectDemo.jsx` — Batch 3: useEffect timer/title/localStorage/fetch, cleanup (Lessons 73–74)
+  - `src/components/ApiDemo.jsx` — Batch 3: fetch JSONPlaceholder users, loading/error/data (Lesson 75)
   - `src/main.jsx` — renders `App` into `#root` (Vite scaffold, unchanged)
   - `src/index.css` — Tailwind import; `vite.config.js` — React + Tailwind plugins
 
@@ -73,3 +85,14 @@ npm run lint  # oxlint — 0 warnings, 0 errors
   (Lessons 62–81).
 - Later batches extend this same `react-intro-app` (new components/pages),
   keeping one React project for the whole of Week 3.
+
+## Verification — Batch 3 (13 Dec 2026)
+
+- Lessons 69–75 played in the LMS (muted, 2x), each confirmed green after
+  calendar reload; Week 3 now 21/27 green (55–75). Titles: 69 Events in
+  React, 70 Forms Part 1, 71 Forms Part 2, 72 Handling UI States in React,
+  73 useEffect Basics, 74 useEffect Use Cases, 75 API Integration in React.
+- `npm run build` and `npm run lint` re-run after adding Batch 3 components
+  (result recorded in PRACTICE-RECORD.md).
+- Quiz No. 1 / Exercise No. 1 checked 13 Dec: LMS says "No quiz exists for
+  this course." and "No exercise exists for this course." — neither open yet.
