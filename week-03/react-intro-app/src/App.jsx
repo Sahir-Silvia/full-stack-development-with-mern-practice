@@ -1,4 +1,8 @@
+import { NavLink, Route, Routes } from 'react-router-dom'
 import Header from './components/Header.jsx'
+import Batch4Page from './pages/Batch4Page.jsx'
+import TopicDetailPage from './pages/TopicDetailPage.jsx'
+import NotFoundPage from './pages/NotFoundPage.jsx'
 import JsxDemo from './components/JsxDemo.jsx'
 import TopicCard from './components/TopicCard.jsx'
 import JsxAdvanced from './components/JsxAdvanced.jsx'
@@ -77,20 +81,48 @@ const batch3Topics = [
   { number: 75, title: 'API Integration in React', detail: 'fetch with async/await, response.ok check, loading/error/data states, stale-result cleanup.' },
 ]
 
-function App() {
-  return (
-    <div className="min-h-screen bg-slate-100">
-      <Header
-        title="Full Stack Development with MERN — React Intro"
-        subtitle="DigiSkills Batch-05 · FSD404 · Week 3 · Batches 1–3 (Lessons 55–75)"
-      />
+// Batch 4 (Lessons 76-81): React Router (setup, navigation, dynamic
+// routes), Context API, reusable components, custom hooks. The Batch 4
+// practice lives on its own route (/batch4) — see pages/Batch4Page.jsx.
+const batch4Topics = [
+  { number: 76, title: 'React Router — setup & routes', detail: 'BrowserRouter + Routes/Route map URLs to page components without page reloads.' },
+  { number: 77, title: 'React Router — navigation & links', detail: 'Link/NavLink for navigation (NavLink knows when active); useNavigate for programmatic moves.' },
+  { number: 78, title: 'React Router — dynamic routes & params', detail: '/topics/:number captures part of the URL; useParams reads it; * route is the 404 page.' },
+  { number: 79, title: 'Context API', detail: 'createContext + Provider + useContext share theme state tree-wide — no prop drilling.' },
+  { number: 80, title: 'Reusable components', detail: 'Button/Card/Badge with variant and children props: one shell, many uses.' },
+  { number: 81, title: 'Custom hooks', detail: 'useLocalStorage, useToggle, useFetch extract stateful logic into reusable "use" functions.' },
+]
 
-      <main className="mx-auto max-w-4xl space-y-6 px-4 py-8">
+const navLinkClass = ({ isActive }) =>
+  `rounded-lg px-3 py-1.5 text-sm font-medium ${
+    isActive
+      ? 'bg-indigo-600 text-white'
+      : 'bg-white text-slate-700 ring-1 ring-slate-200 hover:bg-indigo-50'
+  }`
+
+// Home route ("/"): Batches 1-3 practice, unchanged.
+function HomePage() {
+  return (
+    <>
+      <section>
+        <h2 className="mb-4 text-xl font-semibold text-slate-900">
+          Batch 4 topics (Lessons 76–81) — open the Batch 4 page above
+        </h2>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {batch4Topics.map((topic) => (
+            <TopicCard
+              key={topic.number}
+              number={topic.number}
+              title={topic.title}
+              detail={topic.detail}
+            />
+          ))}
+        </div>
+      </section>
+
         <JsxDemo courseName="Full Stack Development with MERN" week={3} />
 
-
         <JsxAdvanced />
-
 
         <section>
           <h2 className="mb-4 text-xl font-semibold text-slate-900">
@@ -168,10 +200,39 @@ function App() {
             ))}
           </div>
         </section>
+    </>
+  )
+}
+
+function App() {
+  return (
+    <div className="min-h-screen bg-slate-100">
+      <Header
+        title="Full Stack Development with MERN — React Intro"
+        subtitle="DigiSkills Batch-05 · FSD404 · Week 3 · Batches 1–4 practice (Lessons 55–81)"
+      />
+
+      {/* Batch 4: NavLink highlights the active route automatically. */}
+      <nav className="mx-auto flex max-w-4xl gap-2 px-4 pt-6">
+        <NavLink to="/" end className={navLinkClass}>
+          Home (Batches 1–3)
+        </NavLink>
+        <NavLink to="/batch4" className={navLinkClass}>
+          Batch 4 (Router · Context · Hooks)
+        </NavLink>
+      </nav>
+
+      <main className="mx-auto max-w-4xl space-y-6 px-4 py-8">
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/batch4" element={<Batch4Page />} />
+          <Route path="/topics/:number" element={<TopicDetailPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
       </main>
 
       <footer className="border-t border-slate-200 px-6 py-4 text-center text-sm text-slate-500">
-        React 19 + Vite + Tailwind CSS — built as FSD404 Week 3 Batches 1–3 practice.
+        React 19 + Vite + Tailwind CSS + React Router — built as FSD404 Week 3 Batches 1–4 practice.
       </footer>
     </div>
   )
