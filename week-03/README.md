@@ -1,9 +1,9 @@
-# Week 03 – React (Batches 1–3)
+# Week 03 – React (Batches 1–4)
 
 - **Course:** Full Stack Development with MERN
 - **DigiSkills Module:** Week 3
-- **Lesson Range:** 55–75 (Batches 1–3 of 4)
-- **Status:** Batch 1 done (11 Dec 2026), Batch 2 done (12 Dec 2026), Batch 3 done (13 Dec 2026) — Week 3 at 21/27
+- **Lesson Range:** 55–81 (Batches 1–4 of 4)
+- **Status:** Batch 1 done (11 Dec 2026), Batch 2 done (12 Dec 2026), Batch 3 done (13 Dec 2026) — LMS Week 3 at 21/27. Batch 4 practice done 14 Dec 2026; LMS lessons 76–81 pending — LMS forced a mandatory password change on 14 Dec, which only the account holder can complete.
 
 ## Topics Covered
 
@@ -27,6 +27,10 @@
 - useEffect Basics (Lesson 73)
 - useEffect Use Cases (Lesson 74)
 - API Integration in React (Lesson 75)
+- React Router — setup & routes, navigation & links, dynamic routes & params (Lessons 76–78)
+- Context API (Lesson 79)
+- Reusable components (Lesson 80)
+- Custom hooks (Lesson 81)
 
 ## Practice Work
 
@@ -45,7 +49,16 @@
   - `src/components/UiStatesDemo.jsx` — Batch 3: loading/empty/error/success UI states (Lesson 72)
   - `src/components/EffectDemo.jsx` — Batch 3: useEffect timer/title/localStorage/fetch, cleanup (Lessons 73–74)
   - `src/components/ApiDemo.jsx` — Batch 3: fetch JSONPlaceholder users, loading/error/data (Lesson 75)
-  - `src/main.jsx` — renders `App` into `#root` (Vite scaffold, unchanged)
+  - `src/components/ContextDemo.jsx` — Batch 4: theme from Context API, no props (Lesson 79)
+  - `src/components/ReusableDemo.jsx` — Batch 4: Button/Card/Badge reused with variants (Lesson 80)
+  - `src/components/CustomHooksDemo.jsx` — Batch 4: useLocalStorage/useToggle/useFetch (Lesson 81)
+  - `src/components/ui/Button.jsx` / `Card.jsx` / `Badge.jsx` — Batch 4: reusable UI components (Lesson 80)
+  - `src/context/theme-context.js` + `ThemeContext.jsx` — Batch 4: createContext + ThemeProvider (Lesson 79)
+  - `src/hooks/useTheme.js` / `useLocalStorage.js` / `useToggle.js` / `useFetch.js` — Batch 4: custom hooks (Lesson 81)
+  - `src/pages/Batch4Page.jsx` — Batch 4 route page (/batch4) with topic links (Lessons 76–78)
+  - `src/pages/TopicDetailPage.jsx` — Batch 4: dynamic route /topics/:number, useParams + useNavigate (Lesson 78)
+  - `src/pages/NotFoundPage.jsx` — Batch 4: catch-all * route, 404 page (Lesson 78)
+  - `src/main.jsx` — renders `App` inside BrowserRouter + ThemeProvider (Batch 4)
   - `src/index.css` — Tailwind import; `vite.config.js` — React + Tailwind plugins
 
 ## How to run
@@ -96,3 +109,21 @@ npm run lint  # oxlint — 0 warnings, 0 errors
   (result recorded in PRACTICE-RECORD.md).
 - Quiz No. 1 / Exercise No. 1 checked 13 Dec: LMS says "No quiz exists for
   this course." and "No exercise exists for this course." — neither open yet.
+
+## Verification — Batch 4 (14 Dec 2026)
+
+- Practice extended in the same react-intro-app: React Router
+  (`react-router-dom` — BrowserRouter, Routes, NavLink, Link,
+  useNavigate, useParams, dynamic `/topics/:number`, catch-all 404),
+  Context API (ThemeProvider + useTheme), reusable components
+  (ui/Button, ui/Card, ui/Badge), custom hooks (useLocalStorage,
+  useToggle, useFetch, useTheme).
+- `npm run build` — **passed** (vite v8.4.2, 48 modules).
+- `npm run lint` (oxlint) — **0 warnings, 0 errors** (30 files).
+- Dev server smoke test — `/`, `/batch4`, `/topics/79`, and an unknown
+  route all returned HTTP 200 (SPA fallback; 404 page renders client-side).
+- LMS lessons 76–81 + Quiz/Exercise check on 14 Dec: **blocked** — after
+  sign-in the LMS redirected to a mandatory Change Password page
+  ("You must change your password to access the account and proceed with
+  your training."). No lessons were played and quiz/exercise pages could
+  not be reached until the account holder changes the password.
