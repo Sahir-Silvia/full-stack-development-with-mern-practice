@@ -19,5 +19,6 @@ with MERN (Weeks 1–2):
 | Week 01 | Lessons 1–29 | Intro, Git & GitHub, HTML, CSS, Tailwind | Completed |
 | Week 02 | Lessons 30–54 | JavaScript, TypeScript | Completed |
 | Week 03 | Lessons 55–61 (Batch 1 of 4) | React setup, structure, Tailwind, JSX basics | Batch 1 done |
+| Week 04 | Lessons 82–88 (Batch 1) | Custom hooks, useRef, useMemo, useCallback, React.memo, Blog UI | Batch 1 done |
 
 Practice is pushed to GitHub via the website (browser) on Sir's order — one course = one repo, one week = one folder. Weeks 1–2 uploaded 7 Dec 2026; Week 3 Batch 1 pending next upload.
