@@ -1,8 +1,9 @@
-# Blog UI App — FSD404 Week 4 Batch 1
+# Blog UI App — FSD404 Week 4 Batches 1-2
 
-React blog interface practising Week 4 Batch 1 topics (Lessons 82-88):
-custom hooks, `useRef`, `useMemo`, `useCallback`, `React.memo`, and
-building a Blog UI. Vite + React 19 + Tailwind CSS v4.
+React blog interface practising Week 4 topics (Lessons 82-95): custom
+hooks, `useRef`, `useMemo`, `useCallback`, `React.memo`, Blog UI Parts
+1-4, and Redux state management. Vite + React 19 + Tailwind CSS v4 +
+Redux Toolkit.
 
 ## What it does
 
@@ -37,3 +38,13 @@ npm run dev
 npm run build   # production build
 npm run lint    # oxlint
 ```
+
+## Batch 2 — Lessons 89-95 (17 Dec 2026)
+
+- Blog UI Parts 3-4: Like button, bookmark toggle and comments
+  (list + add form) in the reading panel.
+- Redux: `src/store/store.js` (`configureStore`, bookmark persistence
+  subscription), `src/features/blog/blogSlice.js` (reducers + generated
+  action creators + selectors), `<Provider>` in `src/main.jsx`,
+  `useSelector`/`useDispatch` in `src/App.jsx`.
+- Verify reducers: `node src/features/blog/blogSlice.test.mjs`
