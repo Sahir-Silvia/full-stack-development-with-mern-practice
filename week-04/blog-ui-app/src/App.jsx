@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { useDispatch, useSelector } from 'react-redux'
+import { useAppDispatch, useAppSelector } from './store/hooks.js'
 import BlogCard from './components/BlogCard.jsx'
 import SearchBar from './components/SearchBar.jsx'
 import { categories } from './data/posts.js'
@@ -12,26 +12,34 @@ import {
   likePost,
   addComment,
   resetFilters,
+  toggleShowBookmarksOnly,
+  fetchPosts,
   selectVisiblePosts,
+  selectBlogStats,
   selectFeaturedPost,
   selectSelectedPost,
 } from './features/blog/blogSlice.js'
 
-// Week 4 Batch 2 (Lessons 89-95): Blog UI Parts 3-4 (like + comments in the
-// reading panel) on Redux state management. Shared state lives in the Redux
-// store (Lessons 91-94); every change is dispatched through an action
-// creator (Lesson 95). Batch 1 hooks (useRef/useCallback/React.memo) remain.
+// Week 4 Batch 3 (Lessons 96-100): reducers + extraReducers (96), Redux
+// hooks via useAppDispatch/useAppSelector (97), async thunk + logger
+// middleware (98), memoized advanced selectors (99), full Redux
+// integration in this Blog UI project (100): refresh-from-server with
+// loading/error states, bookmarked-only filter, derived stats bar.
 export default function App() {
-  const dispatch = useDispatch()
-  const query = useSelector((state) => state.blog.query)
-  const category = useSelector((state) => state.blog.category)
-  const sort = useSelector((state) => state.blog.sort)
-  const bookmarks = useSelector((state) => state.blog.bookmarks)
-  const totalPosts = useSelector((state) => state.blog.posts.length)
-  const commentsByPostId = useSelector((state) => state.blog.commentsByPostId)
-  const visiblePosts = useSelector(selectVisiblePosts)
-  const featured = useSelector(selectFeaturedPost)
-  const selected = useSelector(selectSelectedPost)
+  const dispatch = useAppDispatch()
+  const query = useAppSelector((state) => state.blog.query)
+  const category = useAppSelector((state) => state.blog.category)
+  const sort = useAppSelector((state) => state.blog.sort)
+  const bookmarks = useAppSelector((state) => state.blog.bookmarks)
+  const totalPosts = useAppSelector((state) => state.blog.posts.length)
+  const commentsByPostId = useAppSelector((state) => state.blog.commentsByPostId)
+  const status = useAppSelector((state) => state.blog.status)
+  const error = useAppSelector((state) => state.blog.error)
+  const showBookmarksOnly = useAppSelector((state) => state.blog.showBookmarksOnly)
+  const stats = useAppSelector(selectBlogStats)
+  const visiblePosts = useAppSelector(selectVisiblePosts)
+  const featured = useAppSelector(selectFeaturedPost)
+  const selected = useAppSelector(selectSelectedPost)
 
   // Local-only form state stays in useState — Redux is for shared state
   // (Lesson 91: not every piece of state belongs in the global store).
@@ -67,7 +75,7 @@ export default function App() {
           <div>
             <h1 className="text-2xl font-extrabold text-slate-900">MERN Blog</h1>
             <p className="text-xs text-slate-500">
-              FSD404 Week 4 Batch 2 · Lessons 89-95 · Redux state
+              FSD404 Week 4 Batch 3 · Lessons 96-102 · Redux + Node.js intro
             </p>
           </div>
           <button
@@ -124,6 +132,25 @@ export default function App() {
             >
               Reset filters
             </button>
+            <button
+              type="button"
+              onClick={() => dispatch(toggleShowBookmarksOnly())}
+              className={
+                showBookmarksOnly
+                  ? 'rounded-full bg-amber-500 px-4 py-1.5 text-sm font-semibold text-white'
+                  : 'rounded-full border border-amber-300 bg-white px-4 py-1.5 text-sm text-amber-700 hover:bg-amber-50'
+              }
+            >
+              Bookmarked only
+            </button>
+            <button
+              type="button"
+              disabled={status === 'loading'}
+              onClick={() => dispatch(fetchPosts())}
+              className="rounded-full border border-emerald-300 bg-white px-4 py-1.5 text-sm text-emerald-700 hover:bg-emerald-50 disabled:opacity-50"
+            >
+              {status === 'loading' ? 'Refreshing…' : 'Refresh posts (async thunk)'}
+            </button>
             <label className="ml-auto text-sm text-slate-600">
               Sort:{' '}
               <select
@@ -141,6 +168,17 @@ export default function App() {
             Showing {visiblePosts.length} of {totalPosts} posts · {bookmarks.length}{' '}
             bookmarked (Redux state, persisted to localStorage)
           </p>
+          {/* Lesson 99/100: derived stats + async status from Redux */}
+          <p className="text-sm text-slate-500">
+            Stats (memoized selector): {stats.totalPosts} posts · {stats.totalLikes}{' '}
+            likes · {stats.totalBookmarks} bookmarks · {stats.totalComments} comments
+            {' · '}fetch status: {status}
+          </p>
+          {status === 'failed' && (
+            <p className="rounded-lg bg-rose-50 p-3 text-sm text-rose-700">
+              Could not refresh posts: {error}
+            </p>
+          )}
         </section>
 
         {selected && (
