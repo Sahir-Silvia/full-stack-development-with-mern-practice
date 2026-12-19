@@ -1,6 +1,6 @@
-# Blog UI App — FSD404 Week 4 Batches 1-2
+# Blog UI App — FSD404 Week 4 Batches 1-3
 
-React blog interface practising Week 4 topics (Lessons 82-95): custom
+React blog interface practising Week 4 topics (Lessons 82-102): custom
 hooks, `useRef`, `useMemo`, `useCallback`, `React.memo`, Blog UI Parts
 1-4, and Redux state management. Vite + React 19 + Tailwind CSS v4 +
 Redux Toolkit.
@@ -48,3 +48,14 @@ npm run lint    # oxlint
   action creators + selectors), `<Provider>` in `src/main.jsx`,
   `useSelector`/`useDispatch` in `src/App.jsx`.
 - Verify reducers: `node src/features/blog/blogSlice.test.mjs`
+
+## Batch 3 — Lessons 96-102 (19 Dec 2026)
+
+- Reducers + `extraReducers` (96), `useAppDispatch`/`useAppSelector`
+  hooks in `src/store/hooks.js` (97).
+- Async logic & middleware (98): `fetchPosts` thunk with
+  loading/succeeded/failed states + `loggerMiddleware`.
+- Advanced patterns (99): memoized selectors, stats, selector factory.
+- Redux integration (100): Refresh posts button, Bookmarked-only
+  filter, stats bar — all state through the store.
+- Node.js intro + event loop (101-102) live in `../node-intro/`.
