@@ -3,11 +3,16 @@
 // is read as state.blog.* in selectors.
 import { configureStore } from '@reduxjs/toolkit'
 import blogReducer from '../features/blog/blogSlice.js'
+import { loggerMiddleware } from './loggerMiddleware.js'
 
 export const store = configureStore({
   reducer: {
     blog: blogReducer,
   },
+  // Lesson 98: default middleware (incl. thunk for async logic)
+  // plus our custom logger middleware.
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware().concat(loggerMiddleware),
 })
 
 // Persist bookmarks (Batch 1 behaviour) whenever they change in Redux.
