@@ -1,7 +1,7 @@
 # Week 04 — Full Stack Development with MERN
 
 Lesson range: **Lessons 82-108** (Week 4, Exercise week).
-Batch 1 done: **Lessons 82-88** (15 Dec 2026). Batch 2 done: **Lessons 89-95** (17 Dec 2026) — Week 4 now 14/27. Batches 3-4 (96-108) pending.
+Batch 1 done: **Lessons 82-88** (15 Dec 2026). Batch 2 done: **Lessons 89-95** (17 Dec 2026). Batch 3 done: **Lessons 96-102** (19 Dec 2026) — Week 4 now 21/27. Batch 4 (103-108) pending.
 
 ## Batch 1 — Lessons 82-88 (15 Dec 2026)
 
@@ -50,3 +50,22 @@ Files: `blog-ui-app/src/store/store.js`, `blog-ui-app/src/features/blog/blogSlic
 - `node src/features/blog/blogSlice.test.mjs` — **all passed** (action creators, filters/reset, bookmark toggle, like, select, comment add + empty-comment rejection).
 - `npm run lint` (oxlint) — **0 warnings, 0 errors** (10 files).
 - `npm run build` — **passed** (vite v8.4.3, 29 modules).
+
+## Batch 3 — Lessons 96-102 (19 Dec 2026)
+
+| Lesson | Topic | Practice |
+|---|---|---|
+| 96 | Reducers | Pure reducers in `blogSlice.js` (Immer drafts) + `toggleShowBookmarksOnly`; `extraReducers` for thunk lifecycle |
+| 97 | Redux Hooks | `src/store/hooks.js` — `useAppDispatch` / `useAppSelector`, used throughout `App.jsx` |
+| 98 | Async Logic & Middleware | `createAsyncThunk` `fetchPosts` (pending/fulfilled/rejected, simulated API) + custom `loggerMiddleware` in `src/store/loggerMiddleware.js` |
+| 99 | Advanced Redux Patterns | Memoized multi-input selectors `selectBookmarkedPosts` / `selectBlogStats`, selector factory `makeSelectPostById` — derived data computed, not stored |
+| 100 | Project: Redux Integration | Blog UI fully on Redux: Refresh posts (async, loading/error states), Bookmarked-only filter, stats bar |
+| 101 | Node.js Introduction | `node-intro/hello-node.mjs` — `node:os`/`node:path`/`node:process` built-ins |
+| 102 | Event Loop | `node-intro/event-loop.cjs` — sync → nextTick/Promise microtasks → setTimeout/setImmediate, order asserted |
+
+## Verification (19 Dec 2026)
+
+- `node src/features/blog/blogSlice.test.mjs` — **all passed** (Batch 2 reducer tests + Batch 3: thunk lifecycle, likes merge, bookmarked-only selector, stats, selector factory, real store + middleware action log).
+- `npm run lint` (oxlint) — **0 warnings, 0 errors** (12 files).
+- `npm run build` — **passed** (vite v8.4.3, 31 modules).
+- `node node-intro/hello-node.mjs` + `node node-intro/event-loop.cjs` — ran, event-loop order check **passed**.
