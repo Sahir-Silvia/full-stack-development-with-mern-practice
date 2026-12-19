@@ -7,7 +7,7 @@
 // are pure. Lesson 95 Actions & Action Creators: createSlice auto-generates
 // an action creator per reducer (blog/setQuery, blog/toggleBookmark, ...);
 // components dispatch those creators, never mutate state directly.
-import { createSlice, createSelector } from '@reduxjs/toolkit'
+import { createSlice, createSelector, createAsyncThunk } from '@reduxjs/toolkit'
 import { posts } from '../../data/posts.js'
 
 function loadBookmarks() {
@@ -19,8 +19,26 @@ function loadBookmarks() {
   }
 }
 
+// Lesson 98 Async Logic & Middleware: createAsyncThunk wraps an async
+// "API call" (simulated here with a delay over the dummy data). It
+// auto-dispatches pending / fulfilled / rejected actions, which the
+// slice handles in extraReducers below. Pass { fail: true } to practise
+// the rejected path.
+export const fetchPosts = createAsyncThunk(
+  'blog/fetchPosts',
+  async (arg = {}, { rejectWithValue }) => {
+    await new Promise((resolve) => setTimeout(resolve, arg.delay ?? 600))
+    if (arg.fail) return rejectWithValue('Simulated server error while fetching posts')
+    return posts
+  },
+)
+
 const initialState = {
   posts,
+  status: 'idle', // idle | loading | succeeded | failed (Lesson 98)
+  error: null,
+  lastFetchedAt: null,
+  showBookmarksOnly: false,
   query: '',
   category: 'All',
   sort: 'newest',
@@ -71,7 +89,37 @@ const blogSlice = createSlice({
       state.query = ''
       state.category = 'All'
       state.sort = 'newest'
+      state.showBookmarksOnly = false
     },
+    // Lesson 96 Reducers: pure (state, action) => new state. With
+    // Redux Toolkit/Immer we write "mutating" code on a draft; the
+    // reducer still returns a brand-new immutable state.
+    toggleShowBookmarksOnly(state) {
+      state.showBookmarksOnly = !state.showBookmarksOnly
+    },
+  },
+  // Lesson 98: reducers for actions defined OUTSIDE this slice
+  // (the fetchPosts thunk lifecycle) go in extraReducers.
+  extraReducers(builder) {
+    builder
+      .addCase(fetchPosts.pending, (state) => {
+        state.status = 'loading'
+        state.error = null
+      })
+      .addCase(fetchPosts.fulfilled, (state, action) => {
+        state.status = 'succeeded'
+        state.lastFetchedAt = new Date().toISOString()
+        // Merge fresh server posts, keeping local like counts.
+        const likesById = new Map(state.posts.map((post) => [post.id, post.likes]))
+        state.posts = action.payload.map((post) => ({
+          ...post,
+          likes: likesById.get(post.id) ?? post.likes,
+        }))
+      })
+      .addCase(fetchPosts.rejected, (state, action) => {
+        state.status = 'failed'
+        state.error = action.payload ?? action.error.message
+      })
   },
 })
 
@@ -84,6 +132,7 @@ export const {
   likePost,
   addComment,
   resetFilters,
+  toggleShowBookmarksOnly,
 } = blogSlice.actions
 
 export default blogSlice.reducer
@@ -92,7 +141,7 @@ export default blogSlice.reducer
 export const selectVisiblePosts = createSelector(
   [(state) => state.blog],
   (blog) => {
-  const { posts: allPosts, query, category, sort } = blog
+  const { posts: allPosts, query, category, sort, showBookmarksOnly, bookmarks } = blog
   const needle = query.trim().toLowerCase()
   const filtered = allPosts.filter((post) => {
     const inCategory = category === 'All' || post.category === category
@@ -100,7 +149,8 @@ export const selectVisiblePosts = createSelector(
       needle === '' ||
       post.title.toLowerCase().includes(needle) ||
       post.excerpt.toLowerCase().includes(needle)
-    return inCategory && inSearch
+    const inBookmarks = !showBookmarksOnly || bookmarks.includes(post.id)
+    return inCategory && inSearch && inBookmarks
   })
   return [...filtered].sort((a, b) => {
     if (sort === 'likes') return b.likes - a.likes
@@ -115,3 +165,36 @@ export const selectFeaturedPost = (state) =>
 
 export const selectSelectedPost = (state) =>
   state.blog.posts.find((post) => post.id === state.blog.selectedId) ?? null
+
+// Lesson 99 Advanced Redux Patterns: memoized selectors with several
+// inputs (createSelector recomputes only when an input changes), a
+// selector factory for per-item lookup, and derived stats kept OUT of
+// the store (compute, don't store duplicates).
+export const selectBookmarkedPosts = createSelector(
+  [(state) => state.blog.posts, (state) => state.blog.bookmarks],
+  (allPosts, bookmarks) => allPosts.filter((post) => bookmarks.includes(post.id)),
+)
+
+export const selectBlogStats = createSelector(
+  [
+    (state) => state.blog.posts,
+    (state) => state.blog.bookmarks,
+    (state) => state.blog.commentsByPostId,
+  ],
+  (allPosts, bookmarks, commentsByPostId) => ({
+    totalPosts: allPosts.length,
+    totalLikes: allPosts.reduce((sum, post) => sum + post.likes, 0),
+    totalBookmarks: bookmarks.length,
+    totalComments: Object.values(commentsByPostId).reduce(
+      (sum, list) => sum + list.length,
+      0,
+    ),
+  }),
+)
+
+// Selector factory: each caller gets its own memoized selector instance.
+export const makeSelectPostById = () =>
+  createSelector(
+    [(state) => state.blog.posts, (_state, postId) => postId],
+    (allPosts, postId) => allPosts.find((post) => post.id === postId) ?? null,
+  )
