@@ -1,7 +1,7 @@
 # Week 04 — Full Stack Development with MERN
 
 Lesson range: **Lessons 82-108** (Week 4, Exercise week).
-Batch 1 done: **Lessons 82-88** (15 Dec 2026). Batch 2 done: **Lessons 89-95** (17 Dec 2026). Batch 3 done: **Lessons 96-102** (19 Dec 2026) — Week 4 now 21/27. Batch 4 (103-108) pending.
+Batch 1 done: **Lessons 82-88** (15 Dec 2026). Batch 2 done: **Lessons 89-95** (17 Dec 2026). Batch 3 done: **Lessons 96-102** (19 Dec 2026). Batch 4 done: **Lessons 103-108** (21 Dec 2026) — **Week 4 COMPLETE 27/27**.
 
 ## Batch 1 — Lessons 82-88 (15 Dec 2026)
 
@@ -69,3 +69,20 @@ Files: `blog-ui-app/src/store/store.js`, `blog-ui-app/src/features/blog/blogSlic
 - `npm run lint` (oxlint) — **0 warnings, 0 errors** (12 files).
 - `npm run build` — **passed** (vite v8.4.3, 31 modules).
 - `node node-intro/hello-node.mjs` + `node node-intro/event-loop.cjs` — ran, event-loop order check **passed**.
+
+## Batch 4 — Lessons 103-108 (21 Dec 2026) — Week 4 COMPLETE 27/27
+
+| Lesson | Topic | Practice |
+|---|---|---|
+| 103 | Node.js Modules Part 1 | `node-express/src/math.js` — local CommonJS module |
+| 104 | Node.js Modules Part 2 | `node-express/src/greeter.js` (`exports.*`) + `src/esm-demo.mjs` (ES modules) |
+| 105 | npm Basics | `node-express/package.json` — dependencies + start/dev/test scripts |
+| 106 | Express Setup | `node-express/src/app.js` + `src/server.js` (PORT env, default 3000) |
+| 107 | Express Middleware Basics | `node-express/src/middleware.js` — logger, api-key route guard, error handler |
+| 108 | Built-in Middleware | `express.json()` / `express.urlencoded()` / `express.static()` (`public/index.html`) |
+
+## Verification (21 Dec 2026)
+
+- `npm install` — OK (65 packages, express ^5.3.0).
+- `npm test` — **8/8 passed** (modules, logger header, marks, JSON/form bodies, static, api-key block/allow, error handler + 404).
+- `node src/esm-demo.mjs` — ran, `doubled(21) = 42`.
