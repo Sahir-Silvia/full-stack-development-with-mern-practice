@@ -1,0 +1,22 @@
+{
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "description": "FSD404 Week 4 Batch 4 practice: Node.js modules, npm basics, Express setup and middleware (Lessons 103-108)",
+  "keywords": [
+    "nodejs",
+    "express",
+    "middleware",
+    "digiskills",
+    "fsd404"
+  ],
+  "license": "MIT",
+  "main": "src/server.js",
+  "name": "node-express-practice",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "test": "node --test test/app.test.js"
+  },
+  "version": "1.0.0"
+}
