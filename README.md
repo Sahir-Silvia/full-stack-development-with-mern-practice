@@ -20,5 +20,6 @@ with MERN (Weeks 1–2):
 | Week 02 | Lessons 30–54 | JavaScript, TypeScript | Completed |
 | Week 03 | Lessons 55–61 (Batch 1 of 4) | React setup, structure, Tailwind, JSX basics | Batch 1 done |
 | Week 04 | Lessons 82–108 | Custom hooks, useRef, useMemo, useCallback, React.memo, Blog UI Parts 1-4, Redux, Node.js intro, Event Loop, Node modules, npm, Express + middleware | Completed (27/27) |
+| Week 05 | Lessons 109–135 | Routing, Express Router, controllers, req/res, custom middleware, error handling | In progress (7/27, Batch 1 done 25 Dec 2026) |
 
 Practice is pushed to GitHub via the website (browser) on Sir's order — one course = one repo, one week = one folder. Weeks 1–2 uploaded 7 Dec 2026; Week 3 Batch 1 pending next upload.
