@@ -1,14 +1,27 @@
-// Lesson 110: Express Router — group related routes in their own module,
-// then mount the router in app.js with app.use("/api/tasks", taskRoutes).
+// Lesson 110: Express Router. Lessons 120-121: validation chains
+// + validate run before controllers.
 const express = require("express");
 const {
   listTasks, getTask, createTask, updateTask, deleteTask,
 } = require("../controllers/taskController");
+const {
+  listTasksValidator,
+  taskIdValidator,
+  createTaskValidator,
+  updateTaskValidator,
+} = require("../validators/taskValidators");
+const { validate } = require("../middleware/validate");
 
 const router = express.Router();
 
-// Lesson 109: Routing Basics — method + path define each route.
-router.route("/").get(listTasks).post(createTask);
-router.route("/:id").get(getTask).put(updateTask).delete(deleteTask);
+router
+  .route("/")
+  .get(listTasksValidator, validate, listTasks)
+  .post(createTaskValidator, validate, createTask);
+router
+  .route("/:id")
+  .get(taskIdValidator, validate, getTask)
+  .put(updateTaskValidator, validate, updateTask)
+  .delete(taskIdValidator, validate, deleteTask);
 
 module.exports = router;
