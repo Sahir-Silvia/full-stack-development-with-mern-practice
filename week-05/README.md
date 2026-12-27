@@ -1,7 +1,8 @@
 # Week 05 — Full Stack Development with MERN
 
 Lesson range: **Lessons 109-135** (Week 5, Quiz week).
-Batch 1 done: **Lessons 109-115** (25 Dec 2026) — Week 5 progress **7/27**.
+Batch 1 done: **Lessons 109-115** (25 Dec 2026).
+Batch 2 done: **Lessons 116-122** (27 Dec 2026) — Week 5 progress **14/27**.
 
 ## Batch 1 — Lessons 109-115 (25 Dec 2026)
 
@@ -15,13 +16,27 @@ Batch 1 done: **Lessons 109-115** (25 Dec 2026) — Week 5 progress **7/27**.
 | 114 | Custom Middleware | Request logger (X-Request-Time) + JSON content-type guard (415) |
 | 115 | Error Handling Part 1 | 404 handler + central 4-arg error handler, `next(err)` from controllers |
 
+## Batch 2 — Lessons 116-122 (27 Dec 2026)
+
+| Lesson | Topic | Practice |
+|---|---|---|
+| 116 | Error Handling Part 2 | `AppError` (operational errors), `asyncHandler`, central handler maps bad JSON / multer / validation errors, unknown errors hidden as generic 500, stack only outside production |
+| 117 | Environment Variables | `src/config/env.js` + dotenv, validated config (PORT, NODE_ENV, CORS_ORIGINS, UPLOAD_MAX_BYTES, JSON_BODY_LIMIT), `.env.example`, `.env` git-ignored |
+| 118 | File Uploads Part 1 | Multer disk storage to `uploads/`, generated safe filenames, `POST /api/uploads` (field `attachment`), `GET /api/uploads` metadata list |
+| 119 | File Uploads Part 2 | File-size limit from env (413), type allow-list png/jpg/gif/pdf/txt (415), no-file 400, server path never returned |
+| 120 | Input Validation Part 1 | express-validator chains for body/params/query (title length, priority enum, positive-int id) |
+| 121 | Input Validation Part 2 | Sanitizers (trim, escape, toInt/toBoolean), 422 with per-field details, empty-update rejected |
+| 122 | Security Best Practices | Helmet headers, CORS allow-list from env, per-IP rate limit (429), `x-powered-by` disabled, small JSON body limit |
+
 App: `express-routing-api/` — Node.js + Express 5, in-memory tasks API.
+Verified 27 Dec 2026: `npm test` **14/14 passed**.
 
 ## How to run
 
 ```bash
 cd express-routing-api
 npm install
+cp .env.example .env   # optional, defaults work without it
 npm start
 npm test
 ```
