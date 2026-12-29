@@ -3,6 +3,7 @@
 Lesson range: **Lessons 109-135** (Week 5, Quiz week).
 Batch 1 done: **Lessons 109-115** (25 Dec 2026).
 Batch 2 done: **Lessons 116-122** (27 Dec 2026) — Week 5 progress **14/27**.
+Batch 3 done: **Lessons 123-129** (29 Dec 2026) — Week 5 progress **21/27**.
 
 ## Batch 1 — Lessons 109-115 (25 Dec 2026)
 
@@ -30,6 +31,23 @@ Batch 2 done: **Lessons 116-122** (27 Dec 2026) — Week 5 progress **14/27**.
 
 App: `express-routing-api/` — Node.js + Express 5, in-memory tasks API.
 Verified 27 Dec 2026: `npm test` **14/14 passed**.
+
+## Batch 3 — Lessons 123-129 (29 Dec 2026)
+
+| Lesson | Topic | Practice |
+|---|---|---|
+| 123 | Project: Blog API (Part 1) | New `blog-api/` app — Express + `/api/posts` routes |
+| 124 | Project: Blog API (Part 2) | Controllers + repository layer, REST CRUD for posts |
+| 125 | Project: Blog API (Part 3) | Published filter, 201 + Location, 404/409/422 errors, central error handler |
+| 126 | NoSQL Concepts | Documents/collections instead of rows/tables, modelled in the BlogPost schema |
+| 127 | MongoDB Atlas Setup | `src/config/db.js` + `.env.example` (`MONGODB_URI`); Atlas steps in `blog-api/README.md` |
+| 128 | Mongoose Introduction | Mongoose model; every write validated via `doc.validate()` |
+| 129 | Schemas & Models | Field types/required/defaults/min-max, slug pre-validate hook, `publish()` method, `summary` virtual, timestamps |
+
+App: `blog-api/` — Node.js + Express 5 + Mongoose 8. No Atlas cluster is
+connected in this environment, so storage is an in-memory repository while
+validation runs through the real Mongoose schema.
+Verified 29 Dec 2026: `npm test` **8/8 passed**.
 
 ## How to run
 
