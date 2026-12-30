@@ -4,6 +4,7 @@ Lesson range: **Lessons 109-135** (Week 5, Quiz week).
 Batch 1 done: **Lessons 109-115** (25 Dec 2026).
 Batch 2 done: **Lessons 116-122** (27 Dec 2026) — Week 5 progress **14/27**.
 Batch 3 done: **Lessons 123-129** (29 Dec 2026) — Week 5 progress **21/27**.
+Batch 4 done: **Lessons 130-135** (30 Dec 2026) — **Week 5 COMPLETE 27/27**.
 
 ## Batch 1 — Lessons 109-115 (25 Dec 2026)
 
@@ -48,6 +49,20 @@ App: `blog-api/` — Node.js + Express 5 + Mongoose 8. No Atlas cluster is
 connected in this environment, so storage is an in-memory repository while
 validation runs through the real Mongoose schema.
 Verified 29 Dec 2026: `npm test` **8/8 passed**.
+
+## Batch 4 — Lessons 130-135 (30 Dec 2026)
+
+| Lesson | Topic | Practice |
+|---|---|---|
+| 130 | CRUD Operations | `blog-api/` full CRUD + `PATCH` partial update (merge + re-validate, slug regenerates on rename) |
+| 131 | Querying Data | Search/tag/author/authorId/category/minViews/published filters, sort, page/limit pagination with `meta`; `byTag` query helper |
+| 132 | Data Relationships | `Author` model + `/api/authors`, post `authorId` reference, populated `authorDetails`, author-with-posts, unknown author → 422 |
+| 133 | Data Validation | Category enum, max-5-tags validator, integer views, positive authorId, author email format |
+| 134 | Middleware & Hooks | `pre("validate")` slug/tag-normalise/wordCount, `post("validate")` stamp, `publishedFilter()` static |
+| 135 | Advanced Queries | `GET /api/posts/stats/summary` aggregation grouping by category/tag/author, totals, average views, top viewed, distinct tags |
+
+App: `blog-api/` extended. Verified 30 Dec 2026: `npm test` **14/14 passed**.
+**Week 5 COMPLETE: 27/27 lessons (109-135).**
 
 ## How to run
 
