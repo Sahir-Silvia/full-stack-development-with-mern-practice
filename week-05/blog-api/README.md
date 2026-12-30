@@ -1,6 +1,7 @@
-# Blog API — Full Stack Development with MERN, Week 5 (Lessons 123-129)
+# Blog API — Full Stack Development with MERN, Week 5 (Lessons 123-135)
 
-Practice for Batch 3 of Week 5 (29 Dec 2026):
+Practice for Batch 3 (29 Dec 2026, Lessons 123-129) and Batch 4
+(30 Dec 2026, Lessons 130-135) of Week 5:
 
 | Lesson | Topic | Practice |
 |---|---|---|
@@ -11,6 +12,12 @@ Practice for Batch 3 of Week 5 (29 Dec 2026):
 | 127 | MongoDB Atlas Setup | `src/config/db.js` connects with `MONGODB_URI`; Atlas steps below; `.env.example` |
 | 128 | Mongoose Introduction | Mongoose installed; model registration, `doc.validate()` used for every write |
 | 129 | Schemas & Models | Schema types/required/defaults/min-max, slug pre-validate hook, `publish()` instance method, `summary` virtual, timestamps |
+| 130 | CRUD Operations | Full create/read/update/delete + `PATCH` partial update (merged + re-validated, slug regenerates on rename) |
+| 131 | Querying Data | `?search=&tag=&author=&authorId=&category=&minViews=&published=&sort=&page=&limit=` with pagination `meta`; `byTag` query helper |
+| 132 | Data Relationships | `Author` model/collection, post `authorId` reference, populated `authorDetails`, `GET /api/authors/:id` returns author + posts, unknown author → 422 |
+| 133 | Data Validation | Category enum, max-5-tags custom validator, integer views, positive authorId, author email format — all 422 with field details |
+| 134 | Middleware & Hooks | `pre("validate")` slug + tag normalisation + `wordCount`, `post("validate")` stamp, `publishedFilter()` static |
+| 135 | Advanced Queries | `GET /api/posts/stats/summary` — aggregation-style grouping by category/tag/author, totals, average views, top viewed, distinct tags |
 
 ## MongoDB Atlas setup (Lesson 127)
 
@@ -34,8 +41,12 @@ npm test         # node --test
 
 ## Endpoints
 
-- `GET /api/posts` — list (`?published=true|false` filter, `X-Total-Count` header)
-- `GET /api/posts/:id`
-- `POST /api/posts` — `{ title, content, author?, tags?, published? }`, slug auto-generated
-- `PUT /api/posts/:id`
+- `GET /api/posts` — query: `published`, `search`, `tag`, `author`, `authorId`, `category`, `minViews`, `sort` (e.g. `-views`), `page`, `limit`; `X-Total-Count` header + pagination `meta`
+- `GET /api/posts/stats/summary` — aggregation summary (Lesson 135)
+- `GET /api/posts/:id` — includes populated `authorDetails`
+- `POST /api/posts` — `{ title, content, author?, authorId?, category?, tags?, published? }`, slug auto-generated
+- `PUT /api/posts/:id` / `PATCH /api/posts/:id` (partial)
 - `DELETE /api/posts/:id`
+- `GET /api/authors`, `GET /api/authors/:id` (author + posts), `POST /api/authors`
+
+Verified 30 Dec 2026: `npm test` **14/14 passed** (8 Batch 3 + 6 Batch 4).
