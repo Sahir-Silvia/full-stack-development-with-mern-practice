@@ -1,5 +1,9 @@
 // Lessons 123-125: Blog API controllers — HTTP in/out only,
 // storage and validation live in the repository + Mongoose model.
+// Lesson 130: CRUD endpoints incl. PATCH partial update.
+// Lesson 131: query-string querying (search/tag/author/category/
+//   minViews/sort/page/limit) with pagination metadata.
+// Lesson 135: aggregation stats endpoint.
 const repo = require("../repositories/postRepository");
 
 function notFound(res, id) {
@@ -10,13 +14,31 @@ function notFound(res, id) {
 
 async function listPosts(req, res, next) {
   try {
-    const published =
-      req.query.published === undefined
-        ? undefined
-        : req.query.published === "true";
-    const data = repo.listPosts({ published });
-    res.set("X-Total-Count", String(data.length));
-    res.json({ success: true, data });
+    const { published, search, tag, author, authorId, category, minViews, sort, page, limit } =
+      req.query;
+    const result = repo.queryPosts({
+      published: published === undefined ? undefined : published === "true",
+      search,
+      tag,
+      author,
+      authorId,
+      category,
+      minViews,
+      sort: sort || "-createdAt",
+      page,
+      limit,
+    });
+    res.set("X-Total-Count", String(result.total));
+    res.json({
+      success: true,
+      data: result.data,
+      meta: {
+        total: result.total,
+        page: result.page,
+        limit: result.limit,
+        totalPages: result.totalPages,
+      },
+    });
   } catch (err) {
     next(err);
   }
@@ -63,4 +85,20 @@ async function deletePost(req, res, next) {
   }
 }
 
-module.exports = { listPosts, getPost, createPost, updatePost, deletePost };
+// Lesson 135: advanced queries — aggregation summary over all posts.
+async function postStats(req, res, next) {
+  try {
+    res.json({ success: true, data: repo.postStats() });
+  } catch (err) {
+    next(err);
+  }
+}
+
+module.exports = {
+  listPosts,
+  getPost,
+  createPost,
+  updatePost,
+  deletePost,
+  postStats,
+};
