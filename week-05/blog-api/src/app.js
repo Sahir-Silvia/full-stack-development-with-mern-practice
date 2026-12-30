@@ -2,6 +2,7 @@
 // can start it on an ephemeral port.
 const express = require("express");
 const postRoutes = require("./routes/postRoutes");
+const authorRoutes = require("./routes/authorRoutes");
 
 const app = express();
 app.disable("x-powered-by");
@@ -10,12 +11,19 @@ app.use(express.json());
 app.get("/", (req, res) => {
   res.json({
     success: true,
-    message: "Blog API practice — Lessons 123-129",
-    endpoints: ["/api/posts", "/api/posts/:id"],
+    message: "Blog API practice — Lessons 123-135",
+    endpoints: [
+      "/api/posts",
+      "/api/posts/:id",
+      "/api/posts/stats/summary",
+      "/api/authors",
+      "/api/authors/:id",
+    ],
   });
 });
 
 app.use("/api/posts", postRoutes);
+app.use("/api/authors", authorRoutes);
 
 app.use((req, res) => {
   res.status(404).json({ success: false, error: "Route not found" });
